@@ -1,0 +1,310 @@
+/* ─────────────────────────────────────────────
+   Shared Dashboard Page Styles
+   ───────────────────────────────────────────── */
+
+.dashboard-page {
+    min-height: 100vh;
+    background: var(--color-bg);
+}
+
+/* ── Top Bar ── */
+.dash-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-4) var(--space-8);
+    background: var(--color-card-bg);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    box-shadow: var(--shadow-xs);
+}
+
+.dash-topbar-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    text-decoration: none;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+}
+
+.dash-topbar-logo-icon {
+    color: var(--color-primary);
+    font-size: 1.4rem;
+}
+
+.dash-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.dash-user-chip {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-surface);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+}
+
+.dash-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    background: var(--color-primary);
+    color: white;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.dash-user-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.dash-user-name {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+}
+
+.dash-user-role {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    text-transform: capitalize;
+}
+
+/* ── Body Layout ── */
+.dash-body {
+    display: flex;
+    min-height: calc(100vh - 64px);
+}
+
+/* ── Sidebar ── */
+.dash-sidebar {
+    width: var(--sidebar-width);
+    background: var(--color-card-bg);
+    border-right: 1px solid var(--color-border);
+    padding: var(--space-6) 0;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    position: sticky;
+    top: 64px;
+    height: calc(100vh - 64px);
+    overflow-y: auto;
+}
+
+.dash-nav-section {
+    padding: 0 var(--space-4);
+    margin-bottom: var(--space-4);
+}
+
+.dash-nav-label {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0 var(--space-4) var(--space-2);
+}
+
+.dash-nav-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+}
+
+.dash-nav-item:hover,
+.dash-nav-item.active {
+    background: var(--color-surface);
+    color: var(--color-primary);
+}
+
+.dash-nav-icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+/* ── Main Content ── */
+.dash-main {
+    flex: 1;
+    padding: var(--space-8);
+    overflow-y: auto;
+}
+
+/* ── Page Header ── */
+.dash-page-header {
+    margin-bottom: var(--space-8);
+}
+
+.dash-page-title {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-2);
+}
+
+.dash-page-subtitle {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+}
+
+/* ── Role Badge ── */
+.dash-role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--space-4);
+    letter-spacing: var(--letter-spacing-wide);
+}
+
+.dash-role-badge.student {
+    background: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.dash-role-badge.recruiter {
+    background: #D1FAE5;
+    color: #065F46;
+}
+
+.dash-role-badge.coordinator {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.dash-role-badge.admin {
+    background: #F3E8FF;
+    color: #6D28D9;
+}
+
+/* ── Stat Cards Grid ── */
+.dash-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-6);
+    margin-bottom: var(--space-8);
+}
+
+.dash-stat-card {
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    box-shadow: var(--shadow-card);
+    transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+.dash-stat-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.dash-stat-icon-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: var(--space-4);
+}
+
+.dash-stat-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-1);
+}
+
+.dash-stat-value {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    line-height: 1;
+}
+
+.dash-stat-meta {
+    font-size: var(--font-size-xs);
+    color: var(--color-success);
+    font-weight: var(--font-weight-semibold);
+    margin-top: var(--space-1);
+}
+
+/* ── Welcome Card ── */
+.dash-welcome-card {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8) var(--space-8);
+    color: white;
+    margin-bottom: var(--space-8);
+    position: relative;
+    overflow: hidden;
+}
+
+.dash-welcome-card::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    right: -60px;
+    top: -80px;
+    pointer-events: none;
+}
+
+.dash-welcome-title {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--space-2);
+    color: white;
+}
+
+.dash-welcome-subtitle {
+    font-size: var(--font-size-base);
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 560px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .dash-sidebar {
+        display: none;
+    }
+
+    .dash-main {
+        padding: var(--space-4);
+    }
+
+    .dash-topbar {
+        padding: var(--space-4);
+    }
+}

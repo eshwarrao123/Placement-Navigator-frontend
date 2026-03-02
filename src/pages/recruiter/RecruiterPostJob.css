@@ -1,0 +1,681 @@
+/* ══════════════════════════════════════════════
+   RecruiterPostJob.css
+══════════════════════════════════════════════ */
+
+.pj-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+}
+
+/* ── Page Header ── */
+.pj-page-hdr {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+}
+
+.pj-page-title {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-1);
+}
+
+.pj-page-sub {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+/* Toast */
+.pj-toast {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-5);
+    background: #F0FDF4;
+    border: 1.5px solid #A7F3D0;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: #16A34A;
+    animation: pjFadeSlide 0.3s ease;
+}
+
+@keyframes pjFadeSlide {
+    from {
+        opacity: 0;
+        transform: translateX(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ═══════════════════════════════════════════════
+   FORM CARD
+═══════════════════════════════════════════════ */
+.pj-form-card {
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-7);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.pj-form-hdr {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.pj-form-hdr-icon {
+    font-size: 1.25rem;
+    color: var(--color-primary);
+}
+
+/* 2-col grid for most fields */
+.pj-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4) var(--space-6);
+}
+
+/* Field */
+.pj-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.pj-label {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.pj-req {
+    color: #DC2626;
+    margin-left: 3px;
+}
+
+/* Inputs */
+.pj-input,
+.pj-select,
+.pj-textarea {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-primary);
+    outline: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.pj-input:focus,
+.pj-select:focus,
+.pj-textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    background: var(--color-card-bg);
+}
+
+.pj-input--err {
+    border-color: #DC2626 !important;
+}
+
+.pj-textarea {
+    resize: vertical;
+    min-height: 140px;
+}
+
+.pj-char {
+    font-size: 11px;
+    color: var(--color-text-muted);
+    text-align: right;
+    margin-top: 4px;
+}
+
+/* Input with icon */
+.pj-input-wrap {
+    position: relative;
+}
+
+.pj-fi {
+    position: absolute;
+    left: var(--space-3);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-muted);
+    font-size: 1rem;
+    pointer-events: none;
+}
+
+.pj-input--icon {
+    padding-left: calc(var(--space-3) + 1.1rem + var(--space-2));
+}
+
+/* Error */
+.pj-err-msg {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: var(--font-weight-semibold);
+    color: #DC2626;
+}
+
+.pj-err-msg svg {
+    font-size: 0.75rem;
+}
+
+/* Hint */
+.pj-hint {
+    font-size: 11px;
+    color: var(--color-text-muted);
+    margin-top: 4px;
+}
+
+/* ═══════════════════════════════════════════════
+   SKILLS TAG INPUT
+═══════════════════════════════════════════════ */
+.pj-skills-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    min-height: 48px;
+    cursor: text;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.pj-skills-wrap:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    background: var(--color-card-bg);
+}
+
+.pj-skills-wrap--err {
+    border-color: #DC2626 !important;
+}
+
+.pj-skills-wrap--disabled {
+    background: var(--color-surface);
+    cursor: default;
+}
+
+.pj-skill-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    background: #DBEAFE;
+    border: 1px solid #BFDBFE;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+}
+
+.pj-skill-remove {
+    border: none;
+    background: none;
+    color: #3B82F6;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    line-height: 1;
+    transition: color var(--transition-fast);
+}
+
+.pj-skill-remove:hover {
+    color: #DC2626;
+}
+
+.pj-skills-input-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    flex: 1;
+    min-width: 140px;
+}
+
+.pj-skills-input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-primary);
+    padding: 4px 0;
+    flex: 1;
+    font-family: inherit;
+}
+
+.pj-skills-input::placeholder {
+    color: var(--color-text-muted);
+}
+
+.pj-skill-add-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    border: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+/* Form footer */
+.pj-form-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+}
+
+.pj-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.pj-btn--primary {
+    background: var(--color-primary);
+    border: none;
+    color: white;
+}
+
+.pj-btn--primary:hover {
+    background: #1D4ED8;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.pj-btn--ghost {
+    background: transparent;
+    border: 1.5px solid var(--color-border);
+    color: var(--color-text-secondary);
+}
+
+.pj-btn--ghost:hover {
+    border-color: var(--color-text-muted);
+    color: var(--color-text-primary);
+}
+
+/* ═══════════════════════════════════════════════
+   POSTED JOBS SECTION
+═══════════════════════════════════════════════ */
+.pj-posted-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.pj-posted-title {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-1);
+}
+
+.pj-posted-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    background: var(--color-primary);
+    color: white;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+}
+
+.pj-posted-sub {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.pj-jobs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
+}
+
+/* ═══════════════════════════════════════════════
+   JOB CARD
+═══════════════════════════════════════════════ */
+.pj-card {
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+    animation: pjFadeUp 0.25s ease;
+}
+
+@keyframes pjFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pj-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-xl);
+}
+
+/* Top color bar */
+.pj-card-bar {
+    height: 4px;
+}
+
+.pj-card-bar--full {
+    background: linear-gradient(90deg, var(--color-primary), #60A5FA);
+}
+
+.pj-card-bar--intern {
+    background: linear-gradient(90deg, #16A34A, #4ADE80);
+}
+
+.pj-card-bar--other {
+    background: linear-gradient(90deg, #D97706, #FCD34D);
+}
+
+.pj-card-body {
+    padding: var(--space-5) var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.pj-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.pj-card-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.pj-card-title {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+}
+
+/* Type badges */
+.pj-type-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    align-self: flex-start;
+}
+
+.pj-type--fulltime {
+    background: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.pj-type--internship {
+    background: #DCFCE7;
+    color: #15803D;
+}
+
+.pj-type--parttime {
+    background: #FEF3C7;
+    color: #B45309;
+}
+
+.pj-type--contract {
+    background: #F3E8FF;
+    color: #6D28D9;
+}
+
+.pj-type--remote {
+    background: #E0F2FE;
+    color: #0284C7;
+}
+
+/* Action buttons */
+.pj-card-actions {
+    display: flex;
+    gap: var(--space-2);
+    flex-shrink: 0;
+}
+
+.pj-act-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--color-border);
+    background: var(--color-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all var(--transition-fast);
+}
+
+.pj-act-edit {
+    color: var(--color-primary);
+    border-color: #BFDBFE;
+}
+
+.pj-act-edit:hover {
+    background: #EFF6FF;
+    border-color: var(--color-primary);
+}
+
+.pj-act-del {
+    color: #DC2626;
+    border-color: #FECACA;
+}
+
+.pj-act-del:hover {
+    background: #FEF2F2;
+    border-color: #DC2626;
+}
+
+/* Meta row */
+.pj-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.pj-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+}
+
+.pj-meta-item svg {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+}
+
+/* Skills chips */
+.pj-card-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.pj-skill-chip {
+    padding: 2px 8px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    font-size: 11px;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-secondary);
+}
+
+.pj-skill-chip--more {
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+}
+
+/* Description */
+.pj-card-desc {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+}
+
+/* Card footer */
+.pj-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.pj-deadline {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+}
+
+.pj-deadline--ok {
+    color: var(--color-text-muted);
+}
+
+.pj-deadline--soon {
+    color: #D97706;
+}
+
+.pj-deadline--urgent {
+    color: #DC2626;
+}
+
+.pj-deadline svg {
+    font-size: 0.85rem;
+}
+
+.pj-applicants {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+}
+
+.pj-applicants svg {
+    font-size: 0.85rem;
+}
+
+/* ── Empty State ── */
+.pj-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-16) var(--space-8);
+    text-align: center;
+    background: var(--color-card-bg);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-2xl);
+}
+
+.pj-empty-icon {
+    font-size: 3rem;
+    color: var(--color-text-muted);
+}
+
+.pj-empty-title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+}
+
+.pj-empty-sub {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+    .pj-jobs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pj-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pj-page-hdr {
+        flex-direction: column;
+    }
+
+    .pj-form-footer {
+        justify-content: stretch;
+        flex-direction: column;
+    }
+
+    .pj-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}

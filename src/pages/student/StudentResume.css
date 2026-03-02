@@ -1,0 +1,687 @@
+/* ═══════════════════════════════════════════
+   StudentResume.css
+   ═══════════════════════════════════════════ */
+
+.ru-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    max-width: 1100px;
+}
+
+/* ── Page Header ── */
+.ru-page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+.ru-page-title {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-1);
+}
+
+.ru-page-sub {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+/* ── Status Banners ── */
+.ru-banner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    animation: bannerIn 0.3s ease both;
+}
+
+@keyframes bannerIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ru-banner-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.ru-banner--success {
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    color: #065F46;
+}
+
+.ru-banner--error {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #991B1B;
+}
+
+/* ── Two-column grid ── */
+.ru-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: var(--space-6);
+    align-items: start;
+}
+
+.ru-left,
+.ru-right {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+/* ── Base card ── */
+.ru-card {
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-6);
+    box-shadow: var(--shadow-card);
+}
+
+.ru-card-title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-1);
+}
+
+.ru-card-sub {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-5);
+}
+
+/* ════════════════════════════════════════
+   DROPZONE
+════════════════════════════════════════ */
+.ru-dropzone {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    padding: var(--space-12) var(--space-6);
+    border: 2.5px dashed var(--color-border);
+    border-radius: var(--radius-xl);
+    background: var(--color-bg);
+    cursor: pointer;
+    transition:
+        border-color var(--transition-fast),
+        background var(--transition-fast),
+        box-shadow var(--transition-fast);
+    text-align: center;
+    outline: none;
+}
+
+.ru-dropzone:hover,
+.ru-dropzone:focus-visible {
+    border-color: var(--color-primary);
+    background: #EFF6FF;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
+}
+
+.ru-dropzone--active {
+    border-color: var(--color-primary);
+    background: #EFF6FF;
+    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.1);
+    animation: dropzonePulse 0.8s ease infinite alternate;
+}
+
+@keyframes dropzonePulse {
+    from {
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
+    }
+
+    to {
+        box-shadow: 0 0 0 10px rgba(37, 99, 235, 0.15);
+    }
+}
+
+/* Hidden file input */
+.ru-file-input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    display: none;
+}
+
+/* Upload icon */
+.ru-dropzone-icon-wrap {
+    width: 72px;
+    height: 72px;
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    margin-bottom: var(--space-2);
+}
+
+.ru-dropzone-icon-wrap--active {
+    background: #DBEAFE;
+    border-color: var(--color-primary);
+    transform: scale(1.08);
+}
+
+.ru-dropzone-icon {
+    font-size: 2.2rem;
+    color: var(--color-primary);
+}
+
+.ru-dropzone-heading {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin: 0;
+}
+
+.ru-dropzone-sub {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+.ru-browse-btn {
+    position: relative;
+    z-index: 1;
+    margin-top: var(--space-1);
+}
+
+.ru-dropzone-note {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    margin-top: var(--space-2);
+}
+
+.ru-cancel-btn {
+    width: 100%;
+    margin-top: var(--space-4);
+    justify-content: center;
+}
+
+/* ════════════════════════════════════════
+   FILE PREVIEW CARD
+════════════════════════════════════════ */
+.ru-file-preview {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-5);
+}
+
+.ru-file-icon-wrap {
+    position: relative;
+    width: 56px;
+    height: 64px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ru-file-icon {
+    font-size: 2rem;
+}
+
+.ru-file-ext-badge {
+    position: absolute;
+    bottom: -4px;
+    right: -6px;
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 2px 5px;
+    border-radius: var(--radius-sm);
+}
+
+.ru-file-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.ru-file-name {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: var(--space-1);
+}
+
+.ru-file-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+
+.ru-dot {
+    font-size: 0.5rem;
+    opacity: 0.5;
+}
+
+/* File action buttons */
+.ru-file-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.ru-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    border: 1.5px solid;
+    transition: all var(--transition-fast);
+}
+
+.ru-action-btn--view,
+.ru-action-btn--download {
+    background: var(--color-bg);
+    border-color: var(--color-border);
+    color: var(--color-text-secondary);
+}
+
+.ru-action-btn--view:hover,
+.ru-action-btn--download:hover {
+    background: var(--color-surface);
+    border-color: var(--color-text-muted);
+    color: var(--color-text-primary);
+}
+
+.ru-action-btn--replace {
+    background: #EFF6FF;
+    border-color: #BFDBFE;
+    color: var(--color-primary);
+}
+
+.ru-action-btn--replace:hover {
+    background: #DBEAFE;
+    border-color: var(--color-primary);
+}
+
+.ru-action-btn--delete {
+    background: #FEF2F2;
+    border-color: #FECACA;
+    color: var(--color-error);
+}
+
+.ru-action-btn--delete:hover {
+    background: #FEE2E2;
+    border-color: var(--color-error);
+}
+
+/* ── Tips ── */
+.ru-tips-card {
+    border-left: 4px solid var(--color-primary);
+}
+
+.ru-tips-title {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-4);
+}
+
+.ru-tips-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: 0;
+    margin: 0;
+}
+
+.ru-tips-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+}
+
+.ru-tips-icon {
+    color: var(--color-success);
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* ════════════════════════════════════════
+   RIGHT SIDEBAR CARDS
+════════════════════════════════════════ */
+.ru-overview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-5);
+    gap: var(--space-3);
+}
+
+/* Status badge */
+.ru-status-badge {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+    white-space: nowrap;
+}
+
+.ru-status-badge--uploaded {
+    background: #D1FAE5;
+    color: #065F46;
+}
+
+.ru-status-badge--missing {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+/* Meta list */
+.ru-meta-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.ru-meta-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+}
+
+.ru-meta-icon-wrap {
+    width: 34px;
+    height: 34px;
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-secondary);
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.ru-meta-label {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    margin-bottom: 2px;
+}
+
+.ru-meta-value {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+}
+
+.ru-meta-filename {
+    word-break: break-all;
+}
+
+/* ── Completeness Ring ── */
+.ru-completeness-pct {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+}
+
+.ru-ring-wrap {
+    position: relative;
+    width: 130px;
+    margin: 0 auto var(--space-6);
+}
+
+.ru-ring {
+    width: 130px;
+    height: 130px;
+    transform: rotate(-90deg);
+}
+
+.ru-ring-track {
+    fill: none;
+    stroke: var(--color-border);
+    stroke-width: 8;
+}
+
+.ru-ring-fill {
+    fill: none;
+    stroke: var(--color-primary);
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ru-ring-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.ru-ring-value {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    line-height: 1;
+}
+
+.ru-ring-sub {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    margin-top: 2px;
+}
+
+/* Section checklist */
+.ru-section-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.ru-section-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2) 0;
+    font-size: var(--font-size-sm);
+}
+
+.ru-section-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-border);
+    flex-shrink: 0;
+}
+
+.ru-section-dot--done {
+    background: var(--color-success);
+}
+
+.ru-section-label {
+    flex: 1;
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-medium);
+}
+
+.ru-section-label--pending {
+    color: var(--color-text-muted);
+}
+
+.ru-section-check {
+    color: var(--color-success);
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.ru-section-todo {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: 2px var(--space-2);
+    border-radius: var(--radius-full);
+}
+
+/* ── ATS Score card ── */
+.ru-score-card {
+    background: linear-gradient(160deg, #1E3A8A 0%, #1D4ED8 100%);
+    border: none;
+    color: white;
+}
+
+.ru-score-card .ru-card-title {
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.ru-score-badge {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+}
+
+.ru-score-gauge-wrap {
+    margin: var(--space-4) 0 var(--space-2);
+}
+
+.ru-score-gauge {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    margin-bottom: var(--space-1);
+}
+
+.ru-score-gauge-fill {
+    height: 100%;
+    background: white;
+    border-radius: var(--radius-full);
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ru-score-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--font-size-xs);
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.ru-score-value {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: white;
+    margin: var(--space-2) 0 var(--space-2);
+    line-height: 1;
+}
+
+.ru-score-max {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-normal);
+    opacity: 0.7;
+}
+
+.ru-score-hint {
+    font-size: var(--font-size-xs);
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.5;
+    margin-bottom: var(--space-5);
+}
+
+.ru-score-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: var(--space-4);
+}
+
+.ru-score-metric-label {
+    font-size: var(--font-size-xs);
+    color: rgba(255, 255, 255, 0.65);
+    margin-bottom: var(--space-1);
+}
+
+.ru-score-metric-value {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-bold);
+    color: white;
+}
+
+/* ════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════ */
+@media (max-width: 900px) {
+    .ru-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ru-right {
+        order: -1;
+        /* Overview above upload on mobile */
+    }
+}
+
+@media (max-width: 600px) {
+    .ru-file-actions {
+        flex-direction: column;
+    }
+
+    .ru-action-btn {
+        justify-content: center;
+    }
+
+    .ru-score-metrics {
+        grid-template-columns: 1fr;
+        gap: var(--space-2);
+    }
+
+    .ru-dropzone {
+        padding: var(--space-8) var(--space-4);
+    }
+}
